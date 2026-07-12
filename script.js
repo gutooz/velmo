@@ -59,20 +59,24 @@ function handleHeader() {
   header.classList.toggle("scrolled", window.scrollY > 12);
 }
 
-window.addEventListener("scroll", handleHeader, { passive: true });
-handleHeader();
+if (header) {
+  window.addEventListener("scroll", handleHeader, { passive: true });
+  handleHeader();
+}
 
-menuButton.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-});
+if (menuButton && nav) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
 
-nav.addEventListener("click", (event) => {
-  if (event.target.matches("a")) {
-    nav.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-  }
-});
+  nav.addEventListener("click", (event) => {
+    if (event.target.matches("a")) {
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }
+  });
+}
 
 document.querySelectorAll(".tab-button").forEach((button) => {
   button.addEventListener("click", () => {
@@ -90,7 +94,7 @@ document.querySelectorAll(".tab-button").forEach((button) => {
 });
 
 function offerTemplate(offer, kind, index) {
-  const label = kind === "drink" ? `Drink ${activeFlavor}` : "Capsulas";
+  const label = kind === "drink" ? `Drink ${activeFlavor}` : "Cápsulas";
   return `
     <article class="offer-card combo-card reveal ${offer.featured ? "featured" : ""}">
       ${offer.featured ? '<span class="badge">Destaque comercial</span>' : ""}
@@ -99,10 +103,10 @@ function offerTemplate(offer, kind, index) {
       <div class="price">
         <small>12x de</small>
         <strong>${offer.installment}</strong>
-        <p class="cash">ou ${offer.cash} a vista</p>
+        <p class="cash">ou ${offer.cash} à vista</p>
       </div>
       <a class="button primary checkout-link" href="${offer.href}" target="_blank" rel="noopener" data-checkout="${kind}-${index}">Comprar agora</a>
-      <span class="freight">Frete gratis</span>
+      <span class="freight">Frete grátis</span>
     </article>
   `;
 }
@@ -113,7 +117,7 @@ function comboTemplate(offer, index) {
       <div class="offer-media"><img src="${offer.image}" alt="${offer.title}"></div>
       <h4>${offer.title}</h4>
       <a class="button primary checkout-link" href="${offer.href}" target="_blank" rel="noopener" data-checkout="combo-${index}">Comprar agora</a>
-      <span class="freight">Frete gratis</span>
+      <span class="freight">Frete grátis</span>
     </article>
   `;
 }
@@ -136,9 +140,13 @@ function groupedOffersTemplate(offers, kind) {
 function renderOffers() {
   const drinkTarget = document.querySelector('[data-offers="drink"]');
   const capsTarget = document.querySelector('[data-offers="caps"]');
-  drinkTarget.innerHTML = groupedOffersTemplate(checkoutLinks.drink[activeFlavor], "drink");
-  capsTarget.innerHTML = `<div class="combo-grid single-row">${checkoutLinks.caps.map((offer, index) => offerTemplate(offer, "caps", index)).join("")}</div>`;
   const comboTarget = document.querySelector('[data-offers="combo"]');
+  if (drinkTarget) {
+    drinkTarget.innerHTML = groupedOffersTemplate(checkoutLinks.drink[activeFlavor], "drink");
+  }
+  if (capsTarget) {
+    capsTarget.innerHTML = `<div class="combo-grid single-row">${checkoutLinks.caps.map((offer, index) => offerTemplate(offer, "caps", index)).join("")}</div>`;
+  }
   if (comboTarget) {
     comboTarget.innerHTML = `<div class="combo-grid">${checkoutLinks.combo.map((offer, index) => comboTemplate(offer, index)).join("")}</div>`;
   }
@@ -173,20 +181,25 @@ document.querySelectorAll(".faq-question").forEach((button) => {
 
 const lightbox = document.querySelector("[data-lightbox]");
 const lightboxTitle = document.querySelector("[data-lightbox-title]");
+const lightboxClose = document.querySelector("[data-lightbox-close]");
 
-document.querySelectorAll("[data-gallery]").forEach((button) => {
-  button.addEventListener("click", () => {
-    lightboxTitle.textContent = button.dataset.gallery;
-    if (typeof lightbox.showModal === "function") {
-      lightbox.showModal();
-    }
+if (lightbox) {
+  document.querySelectorAll("[data-gallery]").forEach((button) => {
+    button.addEventListener("click", () => {
+      lightboxTitle.textContent = button.dataset.gallery;
+      if (typeof lightbox.showModal === "function") {
+        lightbox.showModal();
+      }
+    });
   });
-});
 
-document.querySelector("[data-lightbox-close]").addEventListener("click", () => lightbox.close());
-lightbox.addEventListener("click", (event) => {
-  if (event.target === lightbox) lightbox.close();
-});
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", () => lightbox.close());
+  }
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+}
 
 let revealObserver;
 function observeReveals() {
