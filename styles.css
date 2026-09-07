@@ -436,6 +436,11 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
   color: var(--velmo-text-dark);
   margin-bottom: 24px;
 }
+.product-panel .button.secondary {
+  border-color: rgba(var(--velmo-background-primary-rgb),.14);
+  background: var(--velmo-background-primary);
+  color: var(--velmo-text-primary);
+}
 
 .gallery-grid {
   display: grid;
@@ -613,16 +618,17 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
 }
 .combo-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 24px;
 }
 .combo-grid.single-row {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 214px), 1fr));
+  gap: 12px;
 }
 .offer-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 18px;
   min-height: 100%;
 }
@@ -673,6 +679,7 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
   background: var(--velmo-accent-primary);
   color: var(--velmo-background-primary);
   font-size: .72rem;
+  line-height: 1.25;
   text-align: center;
   text-transform: uppercase;
   order: -1;
@@ -733,6 +740,7 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
 .combo-card .button {
   min-height: 36px;
   margin-top: 0;
+  padding: 10px 12px;
   border-radius: 6px;
   background: linear-gradient(90deg, rgb(1, 123, 50) 2.54%, rgb(0, 189, 78) 41.05%, rgb(1, 123, 50) 92.3%);
   color: var(--velmo-text-primary);
@@ -873,6 +881,9 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
   right: 18px;
   bottom: 18px;
   z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 12px 14px;
   border-radius: 999px;
   background: var(--velmo-whatsapp);
@@ -929,12 +940,12 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
 @media (max-width: 1040px) {
   .hero, .product-panel, .editorial { grid-template-columns: 1fr; }
   .benefit-grid, .cards-grid, .ingredient-grid, .gallery-grid, .security-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .combo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .combo-grid,
   .combo-grid.single-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-composition { max-width: 760px; margin: 0 auto; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   html { scroll-padding-top: 90px; }
   .site-header { width: calc(100% - 20px); margin-top: 10px; }
   .menu-toggle { display: block; }
@@ -977,8 +988,28 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
   }
   .stage-note { display: none; }
   .trust-bar, .benefit-grid, .cards-grid, .ingredient-grid, .gallery-grid, .security-grid { grid-template-columns: 1fr; }
-  .combo-grid { grid-template-columns: 1fr; }
-  .combo-grid.single-row { grid-template-columns: 1fr; }
+  .product-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .product-panel {
+    padding: 12px;
+  }
+  .product-visual, .editorial-image {
+    min-height: 260px;
+  }
+  .product-info {
+    padding: 22px 8px 8px;
+  }
+  .product-info .button {
+    width: 100%;
+  }
+  .combo-grid,
+  .combo-grid.single-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
   .combo-card { max-width: 360px; width: 100%; margin: 0 auto; }
   .combo-divider { font-size: .78rem; }
   .official-alert, .service, .availability, .offer-group-head {
@@ -1081,7 +1112,7 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
     aspect-ratio: 1.35 / .9;
   }
   .offer-card h4 {
-    font-size: .72rem;
+    font-size: .76rem;
   }
   .price strong {
     font-size: 2rem;
@@ -1098,8 +1129,16 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
     font-size: .85rem;
   }
   .floating-whatsapp {
-    font-size: .9rem;
-    padding: 10px 12px;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+  .floating-whatsapp::after {
+    content: "WA";
+    font-size: .78rem;
+    font-weight: 950;
   }
 }
 
@@ -1110,6 +1149,15 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
   }
   h1 {
     font-size: clamp(1.85rem, 9.5vw, 2.45rem);
+  }
+  .product-panel {
+    padding: 10px;
+  }
+  .product-visual, .editorial-image {
+    min-height: 220px;
+  }
+  .combo-card {
+    padding: 7px;
   }
   .price {
     grid-template-columns: 1fr;
